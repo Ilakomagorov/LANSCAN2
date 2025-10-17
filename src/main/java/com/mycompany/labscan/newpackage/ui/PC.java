@@ -13,7 +13,7 @@ import javax.swing.JPanel;
  * @author Student
  */
 public class PC extends javax.swing.JPanel {
-    private  String ip;
+    private  String ip; // IP- компьютера
     
 
 

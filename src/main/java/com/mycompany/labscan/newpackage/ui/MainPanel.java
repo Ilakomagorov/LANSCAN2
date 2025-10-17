@@ -21,7 +21,7 @@ import javax.swing.JPanel;
  */
 public class MainPanel extends javax.swing.JPanel {
       private PC pc;
-    private JPanel[] panels;
+    private JPanel[] panels; //массив
     DefaultListModel dlm; // модель списка
 
 
@@ -30,9 +30,10 @@ public class MainPanel extends javax.swing.JPanel {
      */
     public MainPanel() {
         initComponents();
-         dlm=new DefaultListModel(); 
+         dlm=new DefaultListModel(); //модель списка 
           dlm.clear();
         jList1.setModel(dlm);
+        //добавляем список компьютеров
         dlm.add(0, "Comp6");
         dlm.add(1, "Comp5");
         dlm.add(2, "Comp4");
@@ -173,7 +174,7 @@ private void createComp(int count,DefaultListModel d) {
        dlm.clear();
        int timeout = 100;
        int j=0;
-        for (int i = 100; i < 120; i++) {
+        for (int i = 100; i < 120; i++) { //диапазон от 100 до 119
            try {
                String host = subnet+"."+i;
                if (InetAddress.getByName(host).isReachable(timeout)){
