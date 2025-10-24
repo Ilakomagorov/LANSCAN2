@@ -7,7 +7,7 @@ package com.mycompany.labscan.newpackage.ui;
 
 /**
  *
- * @author Student
+ * @author Komagorov
  */
 // 
 
