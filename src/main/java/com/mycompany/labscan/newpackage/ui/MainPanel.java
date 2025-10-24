@@ -10,10 +10,14 @@ import java.awt.GridLayout;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.DefaultListModel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -23,6 +27,7 @@ public class MainPanel extends javax.swing.JPanel {
       private PC pc;
     private JPanel[] panels; //массив
     DefaultListModel dlm; // модель списка
+    private StatusBar statusBar; // ссылка на статус-бар
 
 
     /**
@@ -34,13 +39,13 @@ public class MainPanel extends javax.swing.JPanel {
           dlm.clear();
         jList1.setModel(dlm);
         //добавляем список компьютеров
-        dlm.add(0, "Comp6");
-        dlm.add(1, "Comp5");
-        dlm.add(2, "Comp4");
-        dlm.add(3, "Comp3");
-        dlm.add(4, "Comp2");
-        dlm.add(5, "Comp1");
+        
 
+    }
+    
+    // Метод для установки ссылки на статус-бар
+    public void setStatusBar(StatusBar statusBar) {
+        this.statusBar = statusBar;
     }
 
     /**
@@ -54,7 +59,6 @@ public class MainPanel extends javax.swing.JPanel {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jList1 = new javax.swing.JList<>();
-        jSpinner1 = new javax.swing.JSpinner();
         jButton2 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -62,9 +66,13 @@ public class MainPanel extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
+        jSpinner3 = new javax.swing.JSpinner();
+        jSpinner4 = new javax.swing.JSpinner();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
 
         jList1.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Comp6", " " };
+            String[] strings = { " " };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -81,7 +89,7 @@ public class MainPanel extends javax.swing.JPanel {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 539, Short.MAX_VALUE)
+            .addGap(0, 535, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -92,6 +100,12 @@ public class MainPanel extends javax.swing.JPanel {
 
         jLabel2.setText("Диапазон");
 
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
+
         jButton1.setText("Show");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -99,28 +113,40 @@ public class MainPanel extends javax.swing.JPanel {
             }
         });
 
+        jLabel3.setText("от");
+
+        jLabel4.setText("до");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2)
+                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1))
+                        .addGap(82, 82, 82))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jButton2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton1)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton1)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jSpinner4, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)
+                            .addComponent(jSpinner3))
+                        .addGap(16, 16, 16)))
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -136,15 +162,21 @@ public class MainPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(13, 13, 13)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
+                            .addComponent(jSpinner4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jSpinner3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton1))
+                            .addComponent(jButton1)
+                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -152,7 +184,11 @@ private void createComp(int count,DefaultListModel d) {
        //d.getEltmentAt(i)
         JPanel[] panels = new JPanel[count];
         jPanel1.removeAll();
-        for (int i = 0; i < count; i++) {
+        
+        // Убеждаемся, что не выходим за границы списка
+        int actualCount = Math.min(count, d.getSize());
+        
+        for (int i = 0; i < actualCount; i++) {
             final JPanel dot = new JPanel();
              pc = new PC(d.getElementAt(i).toString());
             dot.add(pc);
@@ -163,7 +199,7 @@ private void createComp(int count,DefaultListModel d) {
         //mainPanel.setBackground(Color.yellow);
         mainPanel.setLayout(new GridLayout(3, 3, 5, 5)); // 2 последних значения -- отступы
 
-        for (int q = 0; q < panels.length; q++) {
+        for (int q = 0; q < actualCount; q++) {
             mainPanel.add(panels[q]);
         }
         jPanel1.setLayout(new BorderLayout());
@@ -171,31 +207,88 @@ private void createComp(int count,DefaultListModel d) {
         jPanel1.revalidate(); 
     }
     private void checkHosts(String subnet){
-       dlm.clear();
-       int timeout = 100;
-       int j=0;
-        for (int i = 100; i < 120; i++) { //диапазон от 100 до 119
-           try {
-               String host = subnet+"."+i;
-               if (InetAddress.getByName(host).isReachable(timeout)){
-                   dlm.add(j, host);
-                   j++;
-               }else{
-                   System.out.println("host unreacheble");
-               }
-           } catch (UnknownHostException ex) {
-               Logger.getLogger(MainPanel.class.getName()).log(Level.SEVERE, null, ex);
-           } catch (IOException ex) {
-               Logger.getLogger(MainPanel.class.getName()).log(Level.SEVERE, null, ex);
-           }
-           
-        }
+      int timeout = 100;
+
+    
+    int start = (int) jSpinner2.getValue();
+    int end = (int) jSpinner3.getValue();
+
+    
+    if (start < 0 || start > 255 || end < 0 || end > 255 || start > end) {
+        JOptionPane.showMessageDialog(this, "Некорректный диапазон! Должно быть: 0 ≤ от ≤ до ≤ 255", "Ошибка", JOptionPane.ERROR_MESSAGE);
+        return;
     }
 
+    // Очищаем список и сбрасываем прогресс
+    dlm.clear();
+    if (statusBar != null) {
+        statusBar.updateStatus("Сканирование сети...");
+        statusBar.setMaximum(100); // устанавливаем максимум 100%
+        statusBar.setProgress(0);
+    }
+
+    int poolSize = 50;
+    ExecutorService executor = Executors.newFixedThreadPool(poolSize);
+    int totalHosts = end - start + 1;
+    int[] completedHosts = {0}; // массив для хранения счетчика в анонимном классе
+
+    for (int i = start; i <= end; i++) { 
+        final String host = subnet + "." + i;
+        executor.submit(() -> {
+            try {
+                if (InetAddress.getByName(host).isReachable(timeout)) {
+                    SwingUtilities.invokeLater(() -> dlm.addElement(host));
+                }
+            } catch (IOException ex) {
+                Logger.getLogger(MainPanel.class.getName()).log(Level.SEVERE, null, ex);
+            } finally {
+                // Обновляем прогресс после проверки каждого хоста
+                synchronized(completedHosts) {
+                    completedHosts[0]++;
+                    if (statusBar != null) {
+                        int progress = (completedHosts[0] * 100) / totalHosts;
+                        // Убеждаемся, что прогресс не превышает 100%
+                        if (progress > 100) progress = 100;
+                        statusBar.setProgress(progress);
+                        statusBar.updateStatus("Сканирование... " + completedHosts[0] + "/" + totalHosts);
+                    }
+                }
+            }
+        });
+    }
+
+    // Завершаем сканирование
+    executor.submit(() -> {
+        try {
+            executor.shutdown();
+            while (!executor.isTerminated()) {
+                Thread.sleep(100);
+            }
+            // Убеждаемся, что прогресс достиг 100%
+            if (statusBar != null) {
+                statusBar.setProgress(100);
+                statusBar.updateStatus("Сканирование завершено. Найдено: " + dlm.getSize() + " устройств");
+            }
+        } catch (InterruptedException ex) {
+            Logger.getLogger(MainPanel.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    });
+}
+
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       int quantityComps = Integer.valueOf(jSpinner1.getValue().toString());
+       int quantityComps = Integer.valueOf(jSpinner2.getValue().toString());
         int count = dlm.getSize();
-        createComp(count,dlm); 
+        
+        // Проверяем, что количество не превышает найденные устройства
+        if (quantityComps > count) {
+            JOptionPane.showMessageDialog(this, 
+                "Запрошено " + quantityComps + " компьютеров, но найдено только " + count + 
+                ". Будет показано " + count + " компьютеров.", 
+                "Предупреждение", JOptionPane.WARNING_MESSAGE);
+            quantityComps = count;
+        }
+        
+        createComp(quantityComps, dlm); 
 
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -203,17 +296,24 @@ private void createComp(int count,DefaultListModel d) {
      checkHosts("192.168.4");
     }//GEN-LAST:event_jButton2ActionPerformed
 
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JSpinner jSpinner1;
     private javax.swing.JSpinner jSpinner2;
+    private javax.swing.JSpinner jSpinner3;
+    private javax.swing.JSpinner jSpinner4;
     private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 
